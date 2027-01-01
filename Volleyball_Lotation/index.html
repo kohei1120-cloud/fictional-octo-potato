@@ -378,11 +378,10 @@
       </div>
 
       <div>
-        <div class="section-title">消去・履歴</div>
+        <div class="section-title">消去</div>
         <div class="stack">
-          <button id="undoBtn">1手戻す</button>
           <button id="clearDrawBtn">線だけ消去</button>
-          <button id="clearTokensBtn">●を全消去</button>
+          <button id="clearTokensBtn">選手を全消去</button>
         </div>
       </div>
 
@@ -821,11 +820,6 @@
         window.addEventListener('pointerup', onUp);
         window.addEventListener('pointercancel', onUp);
       });
-    });
-
-    document.getElementById('undoBtn').addEventListener('click', () => {
-      strokes.pop();
-      redraw();
     });
 
     document.getElementById('clearDrawBtn').addEventListener('click', () => {
