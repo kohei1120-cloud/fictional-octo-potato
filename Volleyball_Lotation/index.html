@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>バレーボール作戦ボード（ValoPlant風）</title>
   <style>
     * { box-sizing: border-box; }
@@ -368,7 +368,7 @@
       <div>
         <div class="section-title">線の設定</div>
         <div class="row">
-          <input id="strokeColor" type="color" value="#fef08a" title="線の色" />
+          <input id="strokeColor" type="color" value="#fef08a" title="線の色">
           <select id="strokeWidth" style="flex:1;">
             <option value="2">細</option>
             <option value="4" selected>中</option>
@@ -396,8 +396,8 @@
       </div>
 
       <div class="help">
-        ・ペン/矢印：コート内外どこでも描画可能<br />
-        ・消しゴム：触れた一筆（線・矢印）を丸ごと削除<br />
+        ・ペン/矢印：コート内外どこでも描画可能<br>
+        ・消しゴム：触れた一筆（線・矢印）を丸ごと削除<br>
         ・右の丸：クリックで中央、ドラッグで自由配置
       </div>
     </aside>
@@ -686,7 +686,12 @@
       renderTokens();
     }
 
+    function removeOrphanTokens() {
+      document.querySelectorAll('body > .token').forEach(el => el.remove());
+    }
+
     function renderTokens() {
+      removeOrphanTokens();
       tokensLayer.innerHTML = '';
       for (const tok of tokens) {
         const el = document.createElement('div');
@@ -721,6 +726,9 @@
             window.removeEventListener('pointercancel', onUp);
             trashZone.classList.remove('over');
             el.classList.remove('dragging');
+            if (el.parentElement === document.body) {
+              tokensLayer.appendChild(el);
+            }
           };
 
           const onUp = (ev) => {
@@ -828,6 +836,7 @@
     document.getElementById('clearTokensBtn').addEventListener('click', () => {
       tokens = [];
       renderTokens();
+      removeOrphanTokens();
     });
 
     // PNG書き出し（コート外水色・アタックライン点線・手書き・丸を合成）
